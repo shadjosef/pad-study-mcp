@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pad-study-mcp"
+version = "0.2.0"
+description = "Fast, privacy-guarded, ink-auto-cropping MCP server for reading handwritten notes off Android tablets over USB, Wi-Fi, or Tailscale ADB."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Shad Josef" }]
+keywords = ["mcp", "android", "adb", "tablet", "handwriting", "notes", "study", "stylus"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "mcp>=1.15,<2",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/shadjosef/pad-study-mcp"
+Repository = "https://github.com/shadjosef/pad-study-mcp"
+Issues = "https://github.com/shadjosef/pad-study-mcp/issues"
+
+[project.scripts]
+pad-study-mcp = "pad_study_mcp:main"
+
+[tool.setuptools]
+py-modules = ["pad_study_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
